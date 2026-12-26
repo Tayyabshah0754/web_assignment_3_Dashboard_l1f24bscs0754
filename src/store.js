@@ -59,7 +59,7 @@ export const Store = (function () {
     try {
       localStorage.setItem(DATA_KEY, JSON.stringify(data));
     } catch (error) {
-      throw new Error("Could not save: browser storage is full or blocked.");
+      throw new Error("Could not save: browser storage is full or blocked.", { cause: error });
     }
   }
 

@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 // Small pieces used in several dashboard views
 import { Store } from '../store.js';
 

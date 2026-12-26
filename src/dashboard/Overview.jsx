@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Store } from '../store.js';
 import { PageHead, Person, SEMESTERS, showDate } from './parts.jsx';
 
@@ -26,7 +27,7 @@ function Chart({ title, rows, total }) {
 export default function Overview({ actions }) {
   const users = Store.list();
   const students = users.filter((u) => u.role === 'student');
-  const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+  const [weekAgo] = useState(() => Date.now() - 7 * 24 * 60 * 60 * 1000);
   const tiles = [
     ['Students', students.length],
     ['Joined in last 7 days', students.filter((s) => new Date(s.joined) >= weekAgo).length],
